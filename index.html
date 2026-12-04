@@ -36,21 +36,24 @@
     .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .topbar-brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
 
-    /* Logo circular en encabezado */
+    /* Logo circular HD con alta nitidez */
     .header-brand-logo {
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: #121418;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      background: #0d0f12;
       flex-shrink: 0;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      image-rendering: -webkit-optimize-contrast;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .header-brand-logo:hover {
-      transform: scale(1.03);
-      border-color: rgba(255, 255, 255, 0.75);
+      transform: scale(1.04);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .brand-title { position: relative; z-index: 5; pointer-events: auto; display: inline-block; font-size: 25px; font-weight: 700; color: #ffffff; cursor: pointer; }
@@ -154,19 +157,19 @@
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
 
-    /* Gestión de Logos en Admin (siempre circulares) */
+    /* Gestión de Logos en Admin (siempre circulares HD) */
     .logo-admin-card { background: #f8f9fb; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
     .logo-active-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--borde); }
     .logo-active-info { display: flex; align-items: center; gap: 12px; }
-    .logo-active-preview { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid var(--oscuro); background: #121418; flex-shrink: 0; }
+    .logo-active-preview { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--oscuro); background: #0d0f12; flex-shrink: 0; image-rendering: -webkit-optimize-contrast; }
     .logo-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
     .logo-slot-card { background: #ffffff; border: 2px solid var(--borde); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     .logo-slot-card.is-current { border-color: var(--exito); background: #f2faf5; }
-    .logo-slot-card img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 1px solid var(--borde); background: #121418; }
+    .logo-slot-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid var(--borde); background: #0d0f12; image-rendering: -webkit-optimize-contrast; }
     .logo-slot-label { font-size: 11.5px; font-weight: 600; color: var(--texto); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .logo-slot-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
 
-    /* Modal de Recorte Circular estilo Foto de Perfil */
+    /* Modal de Recorte Circular HD */
     .cropper-backdrop {
       position: fixed;
       inset: 0;
@@ -558,7 +561,6 @@
           src="./logo-jc.png"
           alt="Jotace_Watch Logo"
           onclick="abrirAccesoAdminDirecto()"
-          onerror="this.style.display='none'"
         />
         <div>
           <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
@@ -661,7 +663,7 @@
     </div>
   </div>
 
-  <!-- Modal de Recorte Interactivo (cuadrícula o guía circular para logos) -->
+  <!-- Modal de Recorte Interactivo HD -->
   <div class="cropper-backdrop" id="modalRecorteFoto">
     <div class="cropper-box" onclick="event.stopPropagation()">
       <div class="cropper-head">
@@ -840,16 +842,19 @@
             <div class="logo-active-info">
               <img id="adminLogoActivoPreview" class="logo-active-preview" src="./logo-jc.png" alt="Logo activo" />
               <div>
-                <div style="font-weight:700; font-size:13.5px;">Logo circular activo en el encabezado</div>
-                <div style="font-size:12px; color:var(--texto-suave);">Adjunta o pega una imagen, recórtala en círculo a tu gusto y aplícala al encabezado.</div>
+                <div style="font-weight:700; font-size:13.5px;">Logo circular HD activo en el encabezado</div>
+                <div style="font-size:12px; color:var(--texto-suave);">Sube una imagen de alta resolución, recórtala en círculo a tu gusto o usa el sello vectorial HD.</div>
               </div>
             </div>
-            <button type="button" class="btn btn-silver btn-sm" onclick="restaurarLogoOriginalAdmin()">Restaurar original (./logo-jc.png)</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-silver btn-sm" onclick="usarSelloVectorialHdAdmin()">Sello SVG HD</button>
+              <button type="button" class="btn btn-silver btn-sm" onclick="restaurarLogoOriginalAdmin()">Restaurar original (./logo-jc.png)</button>
+            </div>
           </div>
 
           <div class="variant-builder-row">
             <label class="file-mini-label" style="padding:8px 12px; font-size:12.5px;">
-              📤 Adjuntar y recortar logo circular
+              📤 Adjuntar y recortar logo circular HD
               <input type="file" id="adminNuevoLogoFile" accept="image/*" onchange="subirNuevoLogoAdmin(this)" />
             </label>
             <input type="text" id="adminNuevoLogoUrlInput" placeholder="O pega enlace URL / ruta (ej. ./logo-jc.png)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarLogoPorUrlAdmin();}" />
@@ -1077,6 +1082,24 @@
     let adminAutorizadoSesion = false;
     const BRAND_DEFAULT = "Jotace_Watch";
     const LOGO_DEFAULT_URL = "./logo-jc.png";
+    const SELLO_SVG_HD_URL = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <defs>
+          <path id="topArc" d="M 52,200 A 148,148 0 1,1 348,200" />
+          <path id="botArc" d="M 346,204 A 146,146 0 0,1 54,204" />
+        </defs>
+        <circle cx="200" cy="200" r="196" fill="#0d0f12" stroke="#ffffff" stroke-width="5" />
+        <circle cx="200" cy="200" r="118" fill="#0d0f12" stroke="#ffffff" stroke-width="3.5" />
+        <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">RESTAURACIONES • COMPRA Y VENTA</textPath>
+        </text>
+        <text fill="#e2e7ee" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">REPARACIONES • JOTACE_WATCH</textPath>
+        </text>
+        <text x="200" y="226" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" letter-spacing="-4">JC</text>
+      </svg>
+    `.trim());
+
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
     const CACHE_KEY_LOGO_ACTIVE = "jotace_watch_logo_activo_v1";
     const CACHE_KEY_LOGOS_GALLERY = "jotace_watch_logos_galeria_v1";
@@ -1089,7 +1112,7 @@
 
     const DEFAULT_LH3_SIZE = "w1600";
     const DEFAULT_MAX_DIM = 1600;
-    const DEFAULT_QUALITY = 0.85;
+    const DEFAULT_QUALITY = 0.88;
 
     function bloquearAccesoAdmin() {
       adminAutorizadoSesion = false;
@@ -1487,10 +1510,18 @@
       const imgHeader = $("headerLogo");
       if (imgHeader) {
         imgHeader.style.display = "block";
+        imgHeader.onerror = () => {
+          imgHeader.onerror = null;
+          imgHeader.src = SELLO_SVG_HD_URL;
+        };
         imgHeader.src = urlLimpia;
       }
       const imgAdmin = $("adminLogoActivoPreview");
       if (imgAdmin) {
+        imgAdmin.onerror = () => {
+          imgAdmin.onerror = null;
+          imgAdmin.src = SELLO_SVG_HD_URL;
+        };
         imgAdmin.src = urlLimpia;
       }
       renderGaleriaLogosAdmin();
@@ -1498,6 +1529,7 @@
 
     function serializarGaleriaLogos_() {
       return state.logosGaleria
+        .filter(item => !String(item.src || "").startsWith("data:image/"))
         .map(item => `${String(item.label || "Logo").replace(/[|:]/g, " ").trim()}::${normalizarUrlImagen(item.src)}`)
         .filter(Boolean)
         .join(" | ");
@@ -1533,11 +1565,15 @@
         localStorage.setItem(CACHE_KEY_LOGOS_GALLERY, JSON.stringify(state.logosGaleria));
       } catch (_) {}
 
+      const logoParaSheet = String(state.logoActivo || "").startsWith("data:image/")
+        ? LOGO_DEFAULT_URL
+        : state.logoActivo;
+
       try {
         await postApi({
           action: "updateConfig",
           patch: {
-            logo_url: state.logoActivo,
+            logo_url: logoParaSheet,
             logos_galeria: serializarGaleriaLogos_()
           }
         });
@@ -1549,15 +1585,16 @@
       if (!grid) return;
 
       const items = [
+        { id: "logo-svg-hd", label: "Sello Vectorial HD", src: SELLO_SVG_HD_URL, isDefault: true },
         { id: "logo-default", label: "Original (./logo-jc.png)", src: LOGO_DEFAULT_URL, isDefault: true },
         ...state.logosGaleria
       ];
 
       grid.innerHTML = items.map((item) => {
-        const esActivo = normalizarUrlImagen(state.logoActivo) === normalizarUrlImagen(item.src);
+        const esActivo = state.logoActivo === item.src;
         return `
           <div class="logo-slot-card ${esActivo ? "is-current" : ""}">
-            <img src="${escHtml(item.src)}" alt="${escHtml(item.label)}" onerror="this.src='${LOGO_DEFAULT_URL}'" />
+            <img src="${escHtml(item.src)}" alt="${escHtml(item.label)}" onerror="this.src='${SELLO_SVG_HD_URL}'" />
             <div class="logo-slot-label" title="${escHtml(item.label)}">${escHtml(item.label)}</div>
             <div class="logo-slot-actions">
               <button type="button" class="btn ${esActivo ? "btn-primary" : "btn-silver"} btn-sm" onclick="seleccionarLogoAdmin('${escHtml(item.src)}')">
@@ -1573,7 +1610,12 @@
     async function seleccionarLogoAdmin(src) {
       aplicarLogoEncabezadoUI(src);
       await persistirLogosEnConfigSheet_();
-      mostrarMsg($("msgAdminLogos"), "Logo circular aplicado en el encabezado.", true);
+      mostrarMsg($("msgAdminLogos"), "Logo circular HD aplicado en el encabezado.", true);
+    }
+
+    async function usarSelloVectorialHdAdmin() {
+      aplicarLogoEncabezadoUI(SELLO_SVG_HD_URL);
+      mostrarMsg($("msgAdminLogos"), "Sello vectorial HD activado en el encabezado (nitidez infinita).", true);
     }
 
     async function restaurarLogoOriginalAdmin() {
@@ -1587,15 +1629,15 @@
       if (!file) return;
 
       const recortadas = await abrirRecortadorArchivos([file], {
-        maxDim: 512,
-        quality: 0.9,
+        maxDim: 800,
+        quality: 0.92,
         circleGuide: true,
-        labelPrefix: "Recortar logo circular"
+        labelPrefix: "Recortar logo circular HD"
       });
       if (inputEl) inputEl.value = "";
       if (!recortadas.length) return;
 
-      mostrarMsg($("msgAdminLogos"), "Subiendo logo a Google Drive y aplicando...", true);
+      mostrarMsg($("msgAdminLogos"), "Subiendo logo HD a Google Drive y aplicando...", true);
       try {
         const item = recortadas[0];
         const data = await postApi({
@@ -1608,7 +1650,7 @@
           throw new Error(data?.error || "No se pudo subir el logo.");
         }
         const urlFinal = normalizarUrlImagen(String(data.url).trim());
-        const nombreLimpio = file.name.replace(/\.[^.]+$/, "").trim() || `Logo ${state.logosGaleria.length + 1}`;
+        const nombreLimpio = file.name.replace(/\.[^.]+$/, "").trim() || `Logo HD ${state.logosGaleria.length + 1}`;
         state.logosGaleria.unshift({
           id: `logo-${Date.now()}`,
           label: nombreLimpio,
@@ -1616,7 +1658,7 @@
         });
         aplicarLogoEncabezadoUI(urlFinal);
         await persistirLogosEnConfigSheet_();
-        mostrarMsg($("msgAdminLogos"), "Nuevo logo recortado y aplicado en círculo al encabezado.", true);
+        mostrarMsg($("msgAdminLogos"), "Nuevo logo HD recortado y aplicado en círculo al encabezado.", true);
       } catch (err) {
         mostrarMsg($("msgAdminLogos"), err.message || "Error al subir el logo.", false);
       }
@@ -1642,7 +1684,7 @@
     async function eliminarLogoGaleriaAdmin(id) {
       const eliminado = state.logosGaleria.find(x => x.id === id);
       state.logosGaleria = state.logosGaleria.filter(x => x.id !== id);
-      if (eliminado && normalizarUrlImagen(state.logoActivo) === normalizarUrlImagen(eliminado.src)) {
+      if (eliminado && state.logoActivo === eliminado.src) {
         aplicarLogoEncabezadoUI(LOGO_DEFAULT_URL);
       } else {
         renderGaleriaLogosAdmin();
@@ -2198,7 +2240,7 @@
       }
       if ($("cropperSubtitulo")) {
         $("cropperSubtitulo").textContent = c.circleGuide
-          ? "Arrastra y usa el zoom para encuadrar dentro del círculo"
+          ? "Arrastra y usa el zoom para encuadrar dentro del círculo en HD"
           : "Arrastra la imagen para encuadrar y usa el zoom";
       }
       if ($("cropperMask")) {
@@ -2282,11 +2324,17 @@
       const srcW = Math.min(c.imgWidth - srcX, stageSize / escalaTotal);
       const srcH = Math.min(c.imgHeight - srcY, stageSize / escalaTotal);
 
-      const outSize = Math.min(c.maxDim, Math.max(256, Math.round(Math.max(srcW, srcH))));
+      const dprBoost = c.circleGuide ? Math.max(1, Math.min(2, window.devicePixelRatio || 1)) : 1;
+      const outSize = Math.min(
+        c.maxDim,
+        Math.max(c.circleGuide ? 512 : 256, Math.round(Math.max(srcW, srcH) * dprBoost))
+      );
       const canvas = document.createElement("canvas");
       canvas.width = outSize;
       canvas.height = outSize;
       const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
       if (c.circleGuide) {
         ctx.clearRect(0, 0, outSize, outSize);
@@ -3320,7 +3368,7 @@
 
       const recortadas = await abrirRecortadorArchivos([file], {
         maxDim: 600,
-        quality: 0.82,
+        quality: 0.85,
         labelPrefix: `Mini foto: ${item.nombre}`
       });
       if (inputEl) inputEl.value = "";
@@ -3355,7 +3403,7 @@
 
       const recortadas = await abrirRecortadorArchivos(archivos, {
         maxDim: 600,
-        quality: 0.82,
+        quality: 0.85,
         labelPrefix: "Recortar mini foto"
       });
       if (inputEl) inputEl.value = "";
@@ -3996,12 +4044,15 @@
       const nombreLimpio = (!rawNombre || esNombreAnteriorOGenerico(rawNombre)) ? BRAND_DEFAULT : rawNombre;
       const waInput = $("cfgWhatsapp").value.trim() || WHATSAPP_NUMBER;
       const igInput = $("cfgInstagram").value.trim() || "@jotace_Watch";
+      const logoParaSheet = String(state.logoActivo || "").startsWith("data:image/")
+        ? LOGO_DEFAULT_URL
+        : state.logoActivo;
       const patch = {
         nombre_tienda: nombreLimpio,
         subtitulo_tienda: $("cfgSubtituloTienda").value.trim(),
         whatsapp: waInput,
         instagram: igInput,
-        logo_url: state.logoActivo,
+        logo_url: logoParaSheet,
         logos_galeria: serializarGaleriaLogos_()
       };
       $("cfgNombreTienda").value = nombreLimpio;
