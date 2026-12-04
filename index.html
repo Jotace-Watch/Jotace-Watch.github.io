@@ -36,7 +36,7 @@
     .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .topbar-brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
 
-    /* Logo circular HD con alta nitidez */
+    /* Logo circular HD con alta nitidez (sin acción de admin) */
     .header-brand-logo {
       width: 82px;
       height: 82px;
@@ -46,14 +46,8 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
       background: #0d0f12;
       flex-shrink: 0;
-      cursor: pointer;
+      cursor: default;
       image-rendering: -webkit-optimize-contrast;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .header-brand-logo:hover {
-      transform: scale(1.04);
-      border-color: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .brand-title { position: relative; z-index: 5; pointer-events: auto; display: inline-block; font-size: 25px; font-weight: 700; color: #ffffff; cursor: pointer; }
@@ -102,8 +96,10 @@
     .btn { gap: 6px; padding: 8px 13px; border-radius: 8px; border: 1px solid transparent; font-size: 13px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
     .btn-primary { background: var(--oscuro); color: #ffffff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
+    .btn-silver:hover { background: #e6eaef; }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
     .btn-hidden-state { background: #fff4e5; color: #9a4d00; border-color: #f0c994; }
     .wa-client-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
@@ -155,7 +151,34 @@
     .detail-thumb-btn.active { border-color: var(--acento-rojo); }
     .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
-    .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
+    .detail-info-card p { margin-top: 6px; color: var(--texto-suave); white-space: pre-line; }
+
+    /* Barra de herramientas manual para la descripción en Admin */
+    .desc-toolbar-admin {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #f8f9fb;
+      align-items: center;
+    }
+    .desc-toolbar-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--texto-suave);
+      margin-right: 4px;
+    }
+    .desc-counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--texto-suave);
+    }
 
     /* Gestión de Logos en Admin (siempre circulares HD) */
     .logo-admin-card { background: #f8f9fb; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
@@ -495,7 +518,7 @@
     .detail-qty-val { min-width: 34px; text-align: center; font-weight: 700; font-size: 13.5px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco); }
+    .field input, .field select, .field textarea { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco); font-family: inherit; }
     .phone-row { display: flex; gap: 8px; align-items: center; }
     .phone-code-select { width: 126px !important; flex-shrink: 0; }
     .field-note { font-size: 11.5px; color: var(--texto-suave); margin-top: 5px; line-height: 1.4; }
@@ -560,7 +583,6 @@
           class="header-brand-logo"
           src="./logo-jc.png"
           alt="Jotace_Watch Logo"
-          onclick="abrirAccesoAdminDirecto()"
         />
         <div>
           <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
@@ -889,7 +911,7 @@
           <div class="pills-wrap" id="adminMetodosPagoPills"></div>
         </div>
 
-        <button class="btn btn-primary" type="button" onclick="guardarMetodosPagoEnSheet()">Guardar métodos de pago</button>
+        <button type="button" class="btn btn-primary" onclick="guardarMetodosPagoEnSheet()">Guardar métodos de pago</button>
         <div class="status-msg" id="msgAdminPagos"></div>
       </div>
 
@@ -973,8 +995,29 @@
             </div>
 
             <div class="field">
-              <label>Detalles del producto (especificaciones, esfera, bisel, pulso, movimiento, estado)</label>
-              <textarea id="prodDescripcion" rows="2" placeholder="Ej. Caja 36mm, bisel estriado, esfera verde, pulso jubilee, movimiento automático"></textarea>
+              <label for="prodDescripcion">Detalles del producto (edición manual con botones rápidos)</label>
+              <div class="desc-toolbar-admin" role="toolbar" aria-label="Herramientas de edición de descripción">
+                <span class="desc-toolbar-label">Insertar:</span>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Case: ')">+ Case</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Bezel: ')">+ Bezel</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Dial: ')">+ Dial</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Bracelet: ')">+ Bracelet</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Movement: ')">+ Movement</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Crystal: Sapphire')">+ Sapphire</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Condition: Brand New')">+ Brand New</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('Includes: Box & Papers')">+ Box &amp; Papers</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin(' • ')">• Separador</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="insertarTextoDescripcionAdmin('\n')">↵ Salto</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="aplicarPlantillaDescripcionAdmin()">📋 Plantilla</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="formatearDescripcionAdmin('upper')">AA Mayús</button>
+                <button type="button" class="btn btn-silver btn-xs" onclick="formatearDescripcionAdmin('capitalize')">Aa Título</button>
+                <button type="button" class="btn btn-danger btn-xs" onclick="limpiarDescripcionAdmin()">✕ Limpiar</button>
+              </div>
+              <textarea id="prodDescripcion" rows="4" oninput="actualizarContadorDescripcionAdmin()" placeholder="Ej. Case: 36mm • Bezel: Fluted • Dial: Green • Bracelet: Jubilee • Movement: Automatic"></textarea>
+              <div class="desc-counter-row">
+                <span>Puedes escribir libremente o usar los botones superiores para insertar etiquetas.</span>
+                <span id="prodDescripcionCounter">0 caracteres</span>
+              </div>
             </div>
           </div>
 
@@ -1113,6 +1156,69 @@
     const DEFAULT_LH3_SIZE = "w1600";
     const DEFAULT_MAX_DIM = 1600;
     const DEFAULT_QUALITY = 0.88;
+
+    function actualizarContadorDescripcionAdmin() {
+      const ta = $("prodDescripcion");
+      const counter = $("prodDescripcionCounter");
+      if (!ta || !counter) return;
+      const len = String(ta.value || "").length;
+      counter.textContent = `${len} ${len === 1 ? "carácter" : "caracteres"}`;
+    }
+
+    function insertarTextoDescripcionAdmin(fragmento) {
+      const ta = $("prodDescripcion");
+      if (!ta) return;
+      ta.focus();
+      const start = typeof ta.selectionStart === "number" ? ta.selectionStart : ta.value.length;
+      const end = typeof ta.selectionEnd === "number" ? ta.selectionEnd : ta.value.length;
+      const antes = ta.value.slice(0, start);
+      const despues = ta.value.slice(end);
+      const necesitaSeparador =
+        antes.length > 0 &&
+        !/[\s\n•]$/.test(antes) &&
+        fragmento !== " • " &&
+        fragmento !== "\n";
+      const textoFinal = (necesitaSeparador ? " • " : "") + fragmento;
+      ta.value = antes + textoFinal + despues;
+      const nuevaPos = start + textoFinal.length;
+      ta.setSelectionRange(nuevaPos, nuevaPos);
+      actualizarContadorDescripcionAdmin();
+    }
+
+    function aplicarPlantillaDescripcionAdmin() {
+      const ta = $("prodDescripcion");
+      if (!ta) return;
+      const cat = $("prodCategoria")?.value || "Watch";
+      let plantilla = "Case: 36mm • Bezel: Fluted • Dial: Blue • Bracelet: Jubilee • Movement: Automatic • Condition: Brand New";
+      if (cat === "Parts for watch") {
+        plantilla = "Compatibility: Automatic / Quartz • Material: Stainless Steel • Finish: Brushed / Polished • Condition: New";
+      } else if (cat === "Movement") {
+        plantilla = "Caliber: Automatic • Jewels: 24 • Frequency: 21,600 bph • Power Reserve: 41h • Condition: Tested & Working";
+      }
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n${plantilla}` : plantilla;
+      ta.focus();
+      actualizarContadorDescripcionAdmin();
+    }
+
+    function formatearDescripcionAdmin(modo) {
+      const ta = $("prodDescripcion");
+      if (!ta || !ta.value) return;
+      if (modo === "upper") {
+        ta.value = ta.value.toUpperCase();
+      } else if (modo === "capitalize") {
+        ta.value = ta.value.toLowerCase().replace(/(^|\s|[•\n:])([a-záéíóúüñ])/g, (m, sep, char) => sep + char.toUpperCase());
+      }
+      ta.focus();
+      actualizarContadorDescripcionAdmin();
+    }
+
+    function limpiarDescripcionAdmin() {
+      const ta = $("prodDescripcion");
+      if (!ta) return;
+      ta.value = "";
+      ta.focus();
+      actualizarContadorDescripcionAdmin();
+    }
 
     function bloquearAccesoAdmin() {
       adminAutorizadoSesion = false;
@@ -3273,6 +3379,7 @@
         aplicarReglasCategoriaAdmin();
         renderPreviaFotosAdmin();
         actualizarVistaPreviaLobby();
+        actualizarContadorDescripcionAdmin();
       } else if (tabId === "tabPedidos") {
         renderAdminTablas();
       }
@@ -3756,6 +3863,7 @@
       aplicarReglasCategoriaAdmin();
       renderPreviaFotosAdmin();
       actualizarVistaPreviaLobby();
+      actualizarContadorDescripcionAdmin();
       const inicio = performance.now();
       try {
         const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
@@ -4011,6 +4119,7 @@
       if ($("nuevoColorNombreInput")) $("nuevoColorNombreInput").value = "";
       setUrlsAdmin([]);
       $("prodDescripcion").value = "";
+      actualizarContadorDescripcionAdmin();
       aplicarReglasCategoriaAdmin();
     }
 
@@ -4036,6 +4145,7 @@
       $("prodColores").value = cat === "Watch" ? "" : serializarVariantesColor(state.variantesColorAdmin);
       setUrlsAdmin(obtenerImagenesProducto(p));
       $("prodDescripcion").value = limpiarTextoDetalle(p.descripcion || "");
+      actualizarContadorDescripcionAdmin();
       aplicarReglasCategoriaAdmin();
     }
 
@@ -4169,6 +4279,7 @@
       aplicarReglasCategoriaAdmin();
       renderPreviaFotosAdmin();
       actualizarVistaPreviaLobby();
+      actualizarContadorDescripcionAdmin();
       renderCatalogo();
       actualizarBadgeCarrito();
       renderAdminTablas();
