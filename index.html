@@ -34,6 +34,25 @@
     .shipping-badge-inline { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .topbar { background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%); color: #ffffff; padding: 18px 20px; border-bottom: 1px solid #3f4651; }
     .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .topbar-brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+    /* Logo circular en encabezado */
+    .header-brand-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: #121418;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .header-brand-logo:hover {
+      transform: scale(1.03);
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
     .brand-title { position: relative; z-index: 5; pointer-events: auto; display: inline-block; font-size: 25px; font-weight: 700; color: #ffffff; cursor: pointer; }
     .brand-title:hover { text-decoration: underline; }
     .brand-author { font-size: 12.5px; font-weight: 600; color: #e2e7ee; margin-top: 2px; }
@@ -135,7 +154,19 @@
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
 
-    /* Modal de Recorte estilo Foto de Perfil de Facebook */
+    /* Gestión de Logos en Admin (siempre circulares) */
+    .logo-admin-card { background: #f8f9fb; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
+    .logo-active-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--borde); }
+    .logo-active-info { display: flex; align-items: center; gap: 12px; }
+    .logo-active-preview { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid var(--oscuro); background: #121418; flex-shrink: 0; }
+    .logo-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .logo-slot-card { background: #ffffff; border: 2px solid var(--borde); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .logo-slot-card.is-current { border-color: var(--exito); background: #f2faf5; }
+    .logo-slot-card img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 1px solid var(--borde); background: #121418; }
+    .logo-slot-label { font-size: 11.5px; font-weight: 600; color: var(--texto); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .logo-slot-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+
+    /* Modal de Recorte Circular estilo Foto de Perfil */
     .cropper-backdrop {
       position: fixed;
       inset: 0;
@@ -202,6 +233,11 @@
         linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
       background-size: 33.333% 33.333%;
+    }
+    .cropper-mask.circle-guide {
+      border-radius: 50%;
+      box-shadow: 0 0 0 9999px rgba(8, 10, 14, 0.56), inset 0 0 0 2px rgba(255, 255, 255, 0.92);
+      background-image: none;
     }
     .cropper-controls {
       display: flex;
@@ -515,13 +551,23 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div>
-        <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
-        <div class="brand-author" id="brandAuthor">By Jeyson Colmenares</div>
-        <div class="brand-sub" id="brandSub">Exclusive catalog of watches, parts for watch &amp; movements • USA (USD)</div>
-        <div class="brand-delivery">
-          <div>Standard &amp; Express shipping across the USA • 24/7 Support</div>
-          <div>Product model • Colors in stock • Parts for watch</div>
+      <div class="topbar-brand-left">
+        <img
+          id="headerLogo"
+          class="header-brand-logo"
+          src="./logo-jc.png"
+          alt="Jotace_Watch Logo"
+          onclick="abrirAccesoAdminDirecto()"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
+          <div class="brand-author" id="brandAuthor">By Jeyson Colmenares</div>
+          <div class="brand-sub" id="brandSub">Exclusive catalog of watches, parts for watch &amp; movements • USA (USD)</div>
+          <div class="brand-delivery">
+            <div>Standard &amp; Express shipping across the USA • 24/7 Support</div>
+            <div>Product model • Colors in stock • Parts for watch</div>
+          </div>
         </div>
       </div>
 
@@ -615,7 +661,7 @@
     </div>
   </div>
 
-  <!-- Modal de Recorte estilo Foto de Perfil de Facebook -->
+  <!-- Modal de Recorte Interactivo (cuadrícula o guía circular para logos) -->
   <div class="cropper-backdrop" id="modalRecorteFoto">
     <div class="cropper-box" onclick="event.stopPropagation()">
       <div class="cropper-head">
@@ -628,7 +674,7 @@
 
       <div class="cropper-stage" id="cropperStage">
         <img id="cropperImg" class="cropper-img" src="" alt="Recortar foto" draggable="false" />
-        <div class="cropper-mask"></div>
+        <div class="cropper-mask" id="cropperMask"></div>
       </div>
 
       <div class="cropper-controls">
@@ -759,6 +805,7 @@
       <div id="adminContenidoProtegido" style="display:none;">
       <div class="admin-tabs">
         <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Ajustes</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabLogos', this)">Logos</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Pagos y Envíos</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Watch / Parts for watch / Movement</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
@@ -785,6 +832,34 @@
         </div>
         <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Guardar ajustes</button>
         <div class="status-msg" id="msgAdminCfg"></div>
+      </div>
+
+      <div class="admin-panel" id="tabLogos">
+        <div class="logo-admin-card">
+          <div class="logo-active-banner">
+            <div class="logo-active-info">
+              <img id="adminLogoActivoPreview" class="logo-active-preview" src="./logo-jc.png" alt="Logo activo" />
+              <div>
+                <div style="font-weight:700; font-size:13.5px;">Logo circular activo en el encabezado</div>
+                <div style="font-size:12px; color:var(--texto-suave);">Adjunta o pega una imagen, recórtala en círculo a tu gusto y aplícala al encabezado.</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-silver btn-sm" onclick="restaurarLogoOriginalAdmin()">Restaurar original (./logo-jc.png)</button>
+          </div>
+
+          <div class="variant-builder-row">
+            <label class="file-mini-label" style="padding:8px 12px; font-size:12.5px;">
+              📤 Adjuntar y recortar logo circular
+              <input type="file" id="adminNuevoLogoFile" accept="image/*" onchange="subirNuevoLogoAdmin(this)" />
+            </label>
+            <input type="text" id="adminNuevoLogoUrlInput" placeholder="O pega enlace URL / ruta (ej. ./logo-jc.png)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarLogoPorUrlAdmin();}" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="agregarLogoPorUrlAdmin()">+ Agregar y usar</button>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--texto); margin-top:8px;">Logos guardados (pulsa "Usar" para reemplazar el del encabezado):</div>
+          <div class="logo-gallery-grid" id="adminGaleriaLogosGrid"></div>
+          <div class="status-msg" id="msgAdminLogos"></div>
+        </div>
       </div>
 
       <div class="admin-panel" id="tabPagosEnvios">
@@ -1001,7 +1076,10 @@
     let ADMIN_PIN = "JC.2027";
     let adminAutorizadoSesion = false;
     const BRAND_DEFAULT = "Jotace_Watch";
+    const LOGO_DEFAULT_URL = "./logo-jc.png";
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
+    const CACHE_KEY_LOGO_ACTIVE = "jotace_watch_logo_activo_v1";
+    const CACHE_KEY_LOGOS_GALLERY = "jotace_watch_logos_galeria_v1";
     const MAX_FOTOS_PRODUCTO = 3;
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
@@ -1009,7 +1087,6 @@
     const INSTAGRAM_URL = "https://www.instagram.com/jotace_watch?gwpx=ZmZ6NXBwZW11Y2Fv";
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
 
-    /* Perfil de buena calidad para relojes, esferas, biseles y calibres */
     const DEFAULT_LH3_SIZE = "w1600";
     const DEFAULT_MAX_DIM = 1600;
     const DEFAULT_QUALITY = 0.85;
@@ -1084,7 +1161,6 @@
       }
     };
 
-    /* ==================== TELEMETRÍA CLIENTE (SUBE / JALA / TIEMPO) ==================== */
     const TELEMETRIA_UMBRAL_LENTO_MS = 1500;
     const stateTelemetria = { logs: [] };
 
@@ -1204,99 +1280,35 @@
     }
 
     const COLOR_PHRASES_ES_EN = [
-      ["azul marino", "Navy Blue"],
-      ["azul oscuro", "Dark Blue"],
-      ["azul claro", "Light Blue"],
-      ["azul cielo", "Sky Blue"],
-      ["azul bebe", "Baby Blue"],
-      ["azul bebé", "Baby Blue"],
-      ["azul rey", "Royal Blue"],
-      ["azul turquesa", "Turquoise Blue"],
-      ["azul verde", "Blue Green"],
-      ["verde oscuro", "Dark Green"],
-      ["verde claro", "Light Green"],
-      ["verde lima", "Lime Green"],
-      ["verde menta", "Mint Green"],
-      ["verde oliva", "Olive Green"],
-      ["verde militar", "Army Green"],
-      ["verde esmeralda", "Emerald Green"],
-      ["verde bosque", "Forest Green"],
-      ["verde blanco", "Green White"],
-      ["negro verde", "Black Green"],
-      ["negro rosa", "Black Pink"],
-      ["negro rosado", "Black Pink"],
-      ["negro rojo", "Black Red"],
-      ["negro azul", "Black Blue"],
-      ["negro dorado", "Black Gold"],
-      ["negro plateado", "Black Silver"],
-      ["negro blanco", "Black White"],
-      ["negro naranja", "Black Orange"],
-      ["rojo oscuro", "Dark Red"],
-      ["rojo vino", "Wine Red"],
-      ["oro rosa", "Rose Gold"],
-      ["dorado rosa", "Rose Gold"],
-      ["gris oscuro", "Dark Gray"],
-      ["gris claro", "Light Gray"],
-      ["marron oscuro", "Dark Brown"],
-      ["marrón oscuro", "Dark Brown"],
-      ["marron claro", "Light Brown"],
-      ["marrón claro", "Light Brown"],
-      ["blanco perla", "Pearl White"],
-      ["blanco hueso", "Off White"],
-      ["sin color", "No Color"],
-      ["multicolor", "Multicolor"],
-      ["transparente", "Transparent"]
+      ["azul marino", "Navy Blue"], ["azul oscuro", "Dark Blue"], ["azul claro", "Light Blue"],
+      ["azul cielo", "Sky Blue"], ["azul bebe", "Baby Blue"], ["azul bebé", "Baby Blue"],
+      ["azul rey", "Royal Blue"], ["azul turquesa", "Turquoise Blue"], ["azul verde", "Blue Green"],
+      ["verde oscuro", "Dark Green"], ["verde claro", "Light Green"], ["verde lima", "Lime Green"],
+      ["verde menta", "Mint Green"], ["verde oliva", "Olive Green"], ["verde militar", "Army Green"],
+      ["verde esmeralda", "Emerald Green"], ["verde bosque", "Forest Green"], ["verde blanco", "Green White"],
+      ["negro verde", "Black Green"], ["negro rosa", "Black Pink"], ["negro rosado", "Black Pink"],
+      ["negro rojo", "Black Red"], ["negro azul", "Black Blue"], ["negro dorado", "Black Gold"],
+      ["negro plateado", "Black Silver"], ["negro blanco", "Black White"], ["negro naranja", "Black Orange"],
+      ["rojo oscuro", "Dark Red"], ["rojo vino", "Wine Red"], ["oro rosa", "Rose Gold"],
+      ["dorado rosa", "Rose Gold"], ["gris oscuro", "Dark Gray"], ["gris claro", "Light Gray"],
+      ["marron oscuro", "Dark Brown"], ["marrón oscuro", "Dark Brown"], ["marron claro", "Light Brown"],
+      ["marrón claro", "Light Brown"], ["blanco perla", "Pearl White"], ["blanco hueso", "Off White"],
+      ["sin color", "No Color"], ["multicolor", "Multicolor"], ["transparente", "Transparent"]
     ];
 
     const COLOR_WORDS_ES_EN = {
-      "azul": "Blue",
-      "marino": "Navy",
-      "negro": "Black",
-      "negra": "Black",
-      "blanco": "White",
-      "blanca": "White",
-      "verde": "Green",
-      "rojo": "Red",
-      "roja": "Red",
-      "naranja": "Orange",
-      "anaranjado": "Orange",
-      "amarillo": "Yellow",
-      "amarilla": "Yellow",
-      "rosa": "Pink",
-      "rosado": "Pink",
-      "rosada": "Pink",
-      "morado": "Purple",
-      "morada": "Purple",
-      "violeta": "Violet",
-      "purpura": "Purple",
-      "púrpura": "Purple",
-      "gris": "Gray",
-      "plateado": "Silver",
-      "plateada": "Silver",
-      "plata": "Silver",
-      "dorado": "Gold",
-      "dorada": "Gold",
-      "oro": "Gold",
-      "marron": "Brown",
-      "marrón": "Brown",
-      "cafe": "Brown",
-      "café": "Brown",
-      "beige": "Beige",
-      "crema": "Cream",
-      "turquesa": "Turquoise",
-      "celeste": "Sky Blue",
-      "bebe": "Baby",
-      "bebé": "Baby",
-      "vinotinto": "Burgundy",
-      "burgundy": "Burgundy",
-      "champan": "Champagne",
-      "champán": "Champagne",
-      "cobre": "Copper",
-      "bronce": "Bronze",
-      "titanio": "Titanium",
-      "acero": "Steel",
-      "carbono": "Carbon",
-      "camuflaje": "Camo"
+      "azul": "Blue", "marino": "Navy", "negro": "Black", "negra": "Black",
+      "blanco": "White", "blanca": "White", "verde": "Green", "rojo": "Red",
+      "roja": "Red", "naranja": "Orange", "anaranjado": "Orange", "amarillo": "Yellow",
+      "amarilla": "Yellow", "rosa": "Pink", "rosado": "Pink", "rosada": "Pink",
+      "morado": "Purple", "morada": "Purple", "violeta": "Violet", "purpura": "Purple",
+      "púrpura": "Purple", "gris": "Gray", "plateado": "Silver", "plateada": "Silver",
+      "plata": "Silver", "dorado": "Gold", "dorada": "Gold", "oro": "Gold",
+      "marron": "Brown", "marrón": "Brown", "cafe": "Brown", "café": "Brown",
+      "beige": "Beige", "crema": "Cream", "turquesa": "Turquoise", "celeste": "Sky Blue",
+      "bebe": "Baby", "bebé": "Baby", "vinotinto": "Burgundy", "burgundy": "Burgundy",
+      "champan": "Champagne", "champán": "Champagne", "cobre": "Copper", "bronce": "Bronze",
+      "titanio": "Titanium", "acero": "Steel", "carbono": "Carbon", "camuflaje": "Camo"
     };
 
     function traducirNombreColorAIngles(textoRaw) {
@@ -1404,6 +1416,15 @@
       categoriaActiva: "ALL",
       productos: [],
       metodosPago: ["Zelle"],
+      logoActivo: localStorage.getItem(CACHE_KEY_LOGO_ACTIVE) || LOGO_DEFAULT_URL,
+      logosGaleria: (() => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CACHE_KEY_LOGOS_GALLERY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      })(),
       carrito: [],
       adminData: {
         productos: [],
@@ -1430,6 +1451,7 @@
         maxDim: DEFAULT_MAX_DIM,
         quality: DEFAULT_QUALITY,
         labelPrefix: "Foto",
+        circleGuide: false,
         imgWidth: 0,
         imgHeight: 0,
         baseScale: 1,
@@ -1454,6 +1476,180 @@
         pinchScale: 1
       }
     };
+
+    function aplicarLogoEncabezadoUI(srcRaw) {
+      const urlLimpia = normalizarUrlImagen(srcRaw) || LOGO_DEFAULT_URL;
+      state.logoActivo = urlLimpia;
+      try {
+        localStorage.setItem(CACHE_KEY_LOGO_ACTIVE, urlLimpia);
+      } catch (_) {}
+
+      const imgHeader = $("headerLogo");
+      if (imgHeader) {
+        imgHeader.style.display = "block";
+        imgHeader.src = urlLimpia;
+      }
+      const imgAdmin = $("adminLogoActivoPreview");
+      if (imgAdmin) {
+        imgAdmin.src = urlLimpia;
+      }
+      renderGaleriaLogosAdmin();
+    }
+
+    function serializarGaleriaLogos_() {
+      return state.logosGaleria
+        .map(item => `${String(item.label || "Logo").replace(/[|:]/g, " ").trim()}::${normalizarUrlImagen(item.src)}`)
+        .filter(Boolean)
+        .join(" | ");
+    }
+
+    function parsearGaleriaLogos_(rawStr) {
+      const str = String(rawStr || "").trim();
+      if (!str) return [];
+      return str
+        .split("|")
+        .map(x => x.trim())
+        .filter(Boolean)
+        .map((chunk, idx) => {
+          const parts = chunk.split("::");
+          if (parts.length >= 2) {
+            return {
+              id: `logo-cfg-${idx}-${Date.now()}`,
+              label: parts[0].trim() || `Logo ${idx + 1}`,
+              src: normalizarUrlImagen(parts.slice(1).join("::").trim())
+            };
+          }
+          return {
+            id: `logo-cfg-${idx}-${Date.now()}`,
+            label: `Logo ${idx + 1}`,
+            src: normalizarUrlImagen(chunk)
+          };
+        })
+        .filter(x => x.src);
+    }
+
+    async function persistirLogosEnConfigSheet_() {
+      try {
+        localStorage.setItem(CACHE_KEY_LOGOS_GALLERY, JSON.stringify(state.logosGaleria));
+      } catch (_) {}
+
+      try {
+        await postApi({
+          action: "updateConfig",
+          patch: {
+            logo_url: state.logoActivo,
+            logos_galeria: serializarGaleriaLogos_()
+          }
+        });
+      } catch (_) {}
+    }
+
+    function renderGaleriaLogosAdmin() {
+      const grid = $("adminGaleriaLogosGrid");
+      if (!grid) return;
+
+      const items = [
+        { id: "logo-default", label: "Original (./logo-jc.png)", src: LOGO_DEFAULT_URL, isDefault: true },
+        ...state.logosGaleria
+      ];
+
+      grid.innerHTML = items.map((item) => {
+        const esActivo = normalizarUrlImagen(state.logoActivo) === normalizarUrlImagen(item.src);
+        return `
+          <div class="logo-slot-card ${esActivo ? "is-current" : ""}">
+            <img src="${escHtml(item.src)}" alt="${escHtml(item.label)}" onerror="this.src='${LOGO_DEFAULT_URL}'" />
+            <div class="logo-slot-label" title="${escHtml(item.label)}">${escHtml(item.label)}</div>
+            <div class="logo-slot-actions">
+              <button type="button" class="btn ${esActivo ? "btn-primary" : "btn-silver"} btn-sm" onclick="seleccionarLogoAdmin('${escHtml(item.src)}')">
+                ${esActivo ? "✓ Activo" : "Usar"}
+              </button>
+              ${item.isDefault ? "" : `<button type="button" class="btn btn-danger btn-sm" title="Eliminar logo" onclick="eliminarLogoGaleriaAdmin('${escHtml(item.id)}')">✕</button>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function seleccionarLogoAdmin(src) {
+      aplicarLogoEncabezadoUI(src);
+      await persistirLogosEnConfigSheet_();
+      mostrarMsg($("msgAdminLogos"), "Logo circular aplicado en el encabezado.", true);
+    }
+
+    async function restaurarLogoOriginalAdmin() {
+      aplicarLogoEncabezadoUI(LOGO_DEFAULT_URL);
+      await persistirLogosEnConfigSheet_();
+      mostrarMsg($("msgAdminLogos"), "Logo original restaurado en el encabezado.", true);
+    }
+
+    async function subirNuevoLogoAdmin(inputEl) {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+
+      const recortadas = await abrirRecortadorArchivos([file], {
+        maxDim: 512,
+        quality: 0.9,
+        circleGuide: true,
+        labelPrefix: "Recortar logo circular"
+      });
+      if (inputEl) inputEl.value = "";
+      if (!recortadas.length) return;
+
+      mostrarMsg($("msgAdminLogos"), "Subiendo logo a Google Drive y aplicando...", true);
+      try {
+        const item = recortadas[0];
+        const data = await postApi({
+          action: "uploadMedia",
+          fileName: item.fileName,
+          mimeType: item.mimeType,
+          base64: item.base64
+        });
+        if (!data?.ok || !data.url) {
+          throw new Error(data?.error || "No se pudo subir el logo.");
+        }
+        const urlFinal = normalizarUrlImagen(String(data.url).trim());
+        const nombreLimpio = file.name.replace(/\.[^.]+$/, "").trim() || `Logo ${state.logosGaleria.length + 1}`;
+        state.logosGaleria.unshift({
+          id: `logo-${Date.now()}`,
+          label: nombreLimpio,
+          src: urlFinal
+        });
+        aplicarLogoEncabezadoUI(urlFinal);
+        await persistirLogosEnConfigSheet_();
+        mostrarMsg($("msgAdminLogos"), "Nuevo logo recortado y aplicado en círculo al encabezado.", true);
+      } catch (err) {
+        mostrarMsg($("msgAdminLogos"), err.message || "Error al subir el logo.", false);
+      }
+    }
+
+    async function agregarLogoPorUrlAdmin() {
+      const input = $("adminNuevoLogoUrlInput");
+      const raw = String(input?.value || "").trim();
+      if (!raw) return;
+      const urlFinal = normalizarUrlImagen(raw);
+      const etiqueta = urlFinal.split("/").pop()?.split("=")[0] || `Logo ${state.logosGaleria.length + 1}`;
+      state.logosGaleria.unshift({
+        id: `logo-${Date.now()}`,
+        label: etiqueta,
+        src: urlFinal
+      });
+      if (input) input.value = "";
+      aplicarLogoEncabezadoUI(urlFinal);
+      await persistirLogosEnConfigSheet_();
+      mostrarMsg($("msgAdminLogos"), "Logo agregado y aplicado en círculo al encabezado.", true);
+    }
+
+    async function eliminarLogoGaleriaAdmin(id) {
+      const eliminado = state.logosGaleria.find(x => x.id === id);
+      state.logosGaleria = state.logosGaleria.filter(x => x.id !== id);
+      if (eliminado && normalizarUrlImagen(state.logoActivo) === normalizarUrlImagen(eliminado.src)) {
+        aplicarLogoEncabezadoUI(LOGO_DEFAULT_URL);
+      } else {
+        renderGaleriaLogosAdmin();
+      }
+      await persistirLogosEnConfigSheet_();
+      mostrarMsg($("msgAdminLogos"), "Logo eliminado de la galería.", true);
+    }
 
     function getProductsList() {
       return state.adminData?.productos || state.productos;
@@ -1921,7 +2117,6 @@
       seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
     }
 
-    /* ==================== RECORTE ESTILO FOTO DE PERFIL DE FACEBOOK ==================== */
     function leerArchivoComoDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2002,7 +2197,12 @@
         $("cropperTitulo").textContent = `${c.labelPrefix} (${numActual} de ${total})`;
       }
       if ($("cropperSubtitulo")) {
-        $("cropperSubtitulo").textContent = "Arrastra la imagen para encuadrar y usa el zoom";
+        $("cropperSubtitulo").textContent = c.circleGuide
+          ? "Arrastra y usa el zoom para encuadrar dentro del círculo"
+          : "Arrastra la imagen para encuadrar y usa el zoom";
+      }
+      if ($("cropperMask")) {
+        $("cropperMask").classList.toggle("circle-guide", Boolean(c.circleGuide));
       }
 
       const imgEl = $("cropperImg");
@@ -2041,6 +2241,7 @@
           maxDim: opciones.maxDim || DEFAULT_MAX_DIM,
           quality: opciones.quality || DEFAULT_QUALITY,
           labelPrefix: opciones.labelPrefix || "Ajustar y recortar foto",
+          circleGuide: Boolean(opciones.circleGuide),
           imgWidth: 0,
           imgHeight: 0,
           baseScale: 1,
@@ -2086,21 +2287,43 @@
       canvas.width = outSize;
       canvas.height = outSize;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, outSize, outSize);
-      ctx.drawImage(
-        imgEl,
-        srcX,
-        srcY,
-        Math.max(1, srcW),
-        Math.max(1, srcH),
-        0,
-        0,
-        outSize,
-        outSize
-      );
 
-      const mimeOut = actual.file?.type === "image/png" ? "image/png" : "image/jpeg";
+      if (c.circleGuide) {
+        ctx.clearRect(0, 0, outSize, outSize);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(outSize / 2, outSize / 2, outSize / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(
+          imgEl,
+          srcX,
+          srcY,
+          Math.max(1, srcW),
+          Math.max(1, srcH),
+          0,
+          0,
+          outSize,
+          outSize
+        );
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, outSize, outSize);
+        ctx.drawImage(
+          imgEl,
+          srcX,
+          srcY,
+          Math.max(1, srcW),
+          Math.max(1, srcH),
+          0,
+          0,
+          outSize,
+          outSize
+        );
+      }
+
+      const mimeOut = c.circleGuide || actual.file?.type === "image/png" ? "image/png" : "image/jpeg";
       const outDataUrl = canvas.toDataURL(mimeOut, c.quality);
       const baseName = (actual.file?.name || "foto").replace(/\.\w+$/, "");
 
@@ -2996,7 +3219,9 @@
         btnEl.classList.remove("btn-silver");
         btnEl.classList.add("btn-primary");
       }
-      if (tabId === "tabArticulos") {
+      if (tabId === "tabLogos") {
+        aplicarLogoEncabezadoUI(state.logoActivo);
+      } else if (tabId === "tabArticulos") {
         aplicarReglasCategoriaAdmin();
         renderPreviaFotosAdmin();
         actualizarVistaPreviaLobby();
@@ -3421,6 +3646,20 @@
       if (cfg.metodos_pago) {
         sincronizarMetodosPago(cfg.metodos_pago);
       }
+      if (cfg.logos_galeria !== undefined) {
+        const desdeSheet = parsearGaleriaLogos_(cfg.logos_galeria);
+        if (desdeSheet.length) {
+          state.logosGaleria = desdeSheet;
+          try {
+            localStorage.setItem(CACHE_KEY_LOGOS_GALLERY, JSON.stringify(desdeSheet));
+          } catch (_) {}
+        }
+      }
+      if (cfg.logo_url && String(cfg.logo_url).trim()) {
+        aplicarLogoEncabezadoUI(cfg.logo_url);
+      } else {
+        aplicarLogoEncabezadoUI(state.logoActivo || LOGO_DEFAULT_URL);
+      }
     }
 
     async function cargarCatalogo() {
@@ -3463,6 +3702,7 @@
 
     window.refrescarAdminData = async function () {
       if (!adminAutorizadoSesion) return;
+      aplicarLogoEncabezadoUI(state.logoActivo);
       renderMetodosPagoAdmin();
       renderAdminTablas();
       aplicarReglasCategoriaAdmin();
@@ -3760,7 +4000,9 @@
         nombre_tienda: nombreLimpio,
         subtitulo_tienda: $("cfgSubtituloTienda").value.trim(),
         whatsapp: waInput,
-        instagram: igInput
+        instagram: igInput,
+        logo_url: state.logoActivo,
+        logos_galeria: serializarGaleriaLogos_()
       };
       $("cfgNombreTienda").value = nombreLimpio;
       $("brandTitle").textContent = nombreLimpio;
@@ -3867,6 +4109,7 @@
       hidratarIconosEstaticos();
       inicializarEventosRecortador();
       inicializarEventosLightbox();
+      aplicarLogoEncabezadoUI(state.logoActivo);
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       actualizarEnlaceInstagram("@jotace_Watch");
       restaurarCatalogoDesdeCacheLocal();
