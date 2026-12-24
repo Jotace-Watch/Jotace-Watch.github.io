@@ -389,7 +389,7 @@
           </span>
           <span style="font-size:15px; font-weight:700; color:var(--texto-suave);">⌄</span>
         </button>
-        <div class="ebay-variant-warn" id="detVariantWarn">Please select a color / model reference before adding to cart.</div>
+        <div class="ebay-variant-warn" id="detVariantWarn">Select a color / model reference from the list above to add.</div>
         <div class="ebay-variant-menu" id="detListaColoresMenu" role="listbox"></div>
       </div>
 
@@ -880,7 +880,6 @@
     const WHATSAPP_MESSAGE = "hola, vengo del portal web quisiera tu ayuda en un caso";
     const INSTAGRAM_URL = "https://www.instagram.com/jotace_watch?gwpx=ZmZ6NXBwZW11Y2Fv";
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
-    const DEFAULT_LH3_SIZE = "w1600";
     const DEFAULT_MAX_DIM = 1600;
     const DEFAULT_QUALITY = 0.88;
 
@@ -1466,7 +1465,8 @@
       const img = new Image(); img.decoding = "async"; img.src = url;
     }
 
-    const productoRequiereSeleccionVariante = (p) => p && normalizarCategoriaIngles(p.categoria) !== "Watch" && parsearVariantesColor(p.colores, false).length > 0;
+    const obtenerVariantesActivasProducto_ = (p) => (!p || normalizarCategoriaIngles(p.categoria) === "Watch") ? [] : parsearVariantesColor(p.colores, false);
+    const productoRequiereSeleccionVariante = (p) => obtenerVariantesActivasProducto_(p).length > 0;
 
     function abrirDetalleProducto(id, abrirSelectorDesplegado = false) {
       const p = state.productos.find(x => String(x.id) === String(id));
@@ -1476,7 +1476,7 @@
       const maxPermitido = obtenerStockRestanteParaCarrito_(p);
       const sinStock = maxPermitido <= 0;
       const esWatch = catLabel === "Watch";
-      const variantesDisponibles = esWatch ? [] : parsearVariantesColor(p.colores, false);
+      const variantesDisponibles = obtenerVariantesActivasProducto_(p);
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
@@ -1522,8 +1522,14 @@
 
       const validarYConfirmar = () => {
         if (state.detalle.variantes.length > 0 && !state.detalle.colorSeleccionado) {
-          trig?.classList.add("needs-selection"); warn?.classList.add("show"); menuColores?.classList.add("open");
-          trig?.setAttribute("aria-expanded", "true"); trig?.focus(); return false;
+          trig?.classList.add("needs-selection");
+          if (warn) {
+            warn.textContent = "Select a color / model reference from the list above to add.";
+            warn.classList.add("show");
+          }
+          menuColores?.classList.add("open");
+          trig?.setAttribute("aria-expanded", "true");
+          return false;
         }
         return true;
       };
@@ -1848,7 +1854,10 @@
     function manejarAccionTarjetaPrincipal(id) {
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
-      if (productoRequiereSeleccionVariante(p)) return abrirDetalleProducto(p.id, true);
+      if (obtenerVariantesActivasProducto_(p).length > 0) {
+        abrirDetalleProducto(p.id, true);
+        return;
+      }
       agregarAlCarrito(p.id, 1, "");
     }
 
@@ -1964,8 +1973,8 @@
       const rest = obtenerStockRestanteParaCarrito_(prod);
       if (!prod || rest <= 0) return;
       const addCant = Math.max(1, Math.min(rest, parseInt(cantSolicitada, 10) || 1));
-      const variantes = normalizarCategoriaIngles(prod.categoria) === "Watch" ? [] : parsearVariantesColor(prod.colores, false);
-      const colorFinal = traducirNombreColorAIngles(colorElegido || variantes[0]?.nombre || "");
+      const variantes = obtenerVariantesActivasProducto_(prod);
+      const colorFinal = traducirNombreColorAIngles(colorElegido || (variantes.length === 1 ? variantes[0]?.nombre : "") || "");
       const cartItemId = `${prod.id}__${colorFinal.toLowerCase()}`;
       const ex = state.carrito.find(x => x.cartItemId === cartItemId);
       if (ex) ex.cantidad += addCant;
