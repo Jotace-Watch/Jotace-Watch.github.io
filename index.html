@@ -268,8 +268,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-brand-left">
-        <img id="headerLogo" class="header-brand-logo" src="./logo-jc.png" width="82" height="82" fetchpriority="high" decoding="async" alt="Jotace_Watch Logo" />
-        <div>
+          <img id="headerLogo" class="header-brand-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230d0f12'/%3E%3C/svg%3E" width="82" height="82" fetchpriority="high" decoding="async" alt="Jotace_Watch Logo" />        <div>
           <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
           <div class="brand-author" id="brandAuthor">By Jeyson Colmenares</div>
           <div class="brand-sub" id="brandSub">Exclusive catalog of watches, parts for watch &amp; movements • USA (USD)</div>
@@ -636,8 +635,7 @@
     const BRAND_DEFAULT = "Jotace_Watch";
     const SUBTITLE_DEFAULT = "Exclusive catalog of watches, parts for watch & movements • USA (USD)";
     const LOGO_DEFAULT_URL = "./logo-jc.png";
-    const SELLO_SVG_HD_URL = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><path id="topArc" d="M 52,200 A 148,148 0 1,1 348,200"/><path id="botArc" d="M 346,204 A 146,146 0 0,1 54,204"/></defs><circle cx="200" cy="200" r="196" fill="#0d0f12" stroke="#ffffff" stroke-width="5"/><circle cx="200" cy="200" r="118" fill="#0d0f12" stroke="#ffffff" stroke-width="3.5"/><text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4"><textPath href="#topArc" startOffset="50%" text-anchor="middle">RESTAURACIONES • COMPRA Y VENTA</textPath></text><text fill="#e2e7ee" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5"><textPath href="#botArc" startOffset="50%" text-anchor="middle">REPARACIONES • JOTACE_WATCH</textPath></text><text x="200" y="226" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" letter-spacing="-4">JC</text></svg>`);
-
+const SELLO_SVG_HD_URL = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><path id="topArc" d="M 52,200 A 148,148 0 1,1 348,200"/><path id="botArc" d="M 346,204 A 146,146 0 0,1 54,204"/></defs><circle cx="200" cy="200" r="196" fill="#0d0f12" stroke="#ffffff" stroke-width="5"/><circle cx="200" cy="200" r="118" fill="#0d0f12" stroke="#ffffff" stroke-width="3.5"/><text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4"><textPath href="#topArc" startOffset="50%" text-anchor="middle">RESTAURACIONES • COMPRA Y VENTA</textPath></text><text fill="#e2e7ee" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5"><textPath href="#botArc" startOffset="50%" text-anchor="middle">REPARACIONES • JOTACE_WATCH</textPath></text><text x="200" y="226" text-anchor="middle" fill="#ffffff" font-family="Georgia, Times, serif" font-size="112" font-weight="700" letter-spacing="-4">JC</text></svg>`);
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
     const CACHE_KEY_LOGO_ACTIVE = "jotace_watch_logo_activo_v1";
     const CACHE_KEY_LOGOS_GALLERY = "jotace_watch_logos_galeria_v1";
