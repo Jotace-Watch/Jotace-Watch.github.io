@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" />
   <link rel="preconnect" href="https://lh3.googleusercontent.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
   <script>
     window.abrirAccesoAdminDirecto = function () {
       const m = document.getElementById("modalAdmin");
@@ -904,7 +905,7 @@
         if (!img) return;
         img.style.display = "block";
         img.onerror = () => { img.onerror = null; img.src = SELLO_SVG_HD_URL; };
-        img.src = imgUrl(urlLimpia, 240);
+        img.src = imgUrl(urlLimpia, 164);
       });
       renderGaleriaLogosAdmin();
     }
@@ -925,7 +926,7 @@
       const items = [{ id: "logo-svg-hd", label: "Sello Vectorial HD", src: SELLO_SVG_HD_URL, isDefault: true }, { id: "logo-default", label: "Original (./logo-jc.png)", src: LOGO_DEFAULT_URL, isDefault: true }, ...state.logosGaleria];
       grid.innerHTML = items.map(it => {
         const act = state.logoActivo === it.src;
-        return `<div class="logo-slot-card ${act ? "is-current" : ""}"><img src="${escHtml(imgUrl(it.src, 180))}" alt="${escHtml(it.label)}" onerror="this.src='${SELLO_SVG_HD_URL}'" /><div class="logo-slot-label" title="${escHtml(it.label)}">${escHtml(it.label)}</div><div class="logo-slot-actions"><button type="button" class="btn ${act ? "btn-primary" : "btn-silver"} btn-sm" onclick="seleccionarLogoAdmin('${escHtml(it.src)}')">${act ? "✓ Activo" : "Usar"}</button>${it.isDefault ? "" : `<button type="button" class="btn btn-danger btn-sm" title="Eliminar logo" onclick="eliminarLogoGaleriaAdmin('${escHtml(it.id)}')">✕</button>`}</div></div>`;
+        return `<div class="logo-slot-card ${act ? "is-current" : ""}"><img src="${escHtml(imgUrl(it.src, 164))}" alt="${escHtml(it.label)}" onerror="this.src='${SELLO_SVG_HD_URL}'" /><div class="logo-slot-label" title="${escHtml(it.label)}">${escHtml(it.label)}</div><div class="logo-slot-actions"><button type="button" class="btn ${act ? "btn-primary" : "btn-silver"} btn-sm" onclick="seleccionarLogoAdmin('${escHtml(it.src)}')">${act ? "✓ Activo" : "Usar"}</button>${it.isDefault ? "" : `<button type="button" class="btn btn-danger btn-sm" title="Eliminar logo" onclick="eliminarLogoGaleriaAdmin('${escHtml(it.id)}')">✕</button>`}</div></div>`;
       }).join("");
     }
 
@@ -1025,7 +1026,7 @@
       renderCatalogo();
     }
 
-    const obtenerPortadaProducto = (p) => { const u = imgUrl(p?.imagen_url, 380); return u ? [u] : []; };
+    const obtenerPortadaProducto = (p) => { const u = imgUrl(p?.imagen_url, 260); return u ? [u] : []; };
     function obtenerImagenesProducto(p) {
       const u = [];
       [p.imagen_url, p.imagen_url_2, p.imagen_url_3].map(normalizarUrlImagen).filter(Boolean).forEach(url => { if (!u.includes(url) && u.length < MAX_FOTOS_PRODUCTO) u.push(url); });
@@ -1313,7 +1314,7 @@
       const esWatch = normalizarCategoriaIngles(p.categoria) === "Watch", sinStock = obtenerStockMaximoProducto_(p) <= 0;
       const reqOpt = productoRequiereSeleccionVariante(p), mainImg = obtenerPortadaProducto(p)[0] || "", nom = obtenerNombreProductoLimpio(p);
       const sub = [limpiarTextoDetalle(p.marca), esWatch ? nom : limpiarTextoDetalle(p.detalle_variante)].filter(Boolean).join(" • ");
-      const media = mainImg ? `<img src="${escHtml(mainImg)}" alt="${escHtml(nom)}" loading="${idx < 8 ? "eager" : "lazy"}" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>` : `<div class="no-photo-box">No photo</div>`;
+      const media = mainImg ? `<img src="${escHtml(mainImg)}" width="161" height="161" alt="${escHtml(nom)}" loading="${idx < 8 ? "eager" : "lazy"}"${idx === 0 ? ' fetchpriority="high"' : ""} decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>` : `<div class="no-photo-box">No photo</div>`;
       const clk = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
       const btnAttr = esPreview ? `type="button" disabled` : `type="button" ${sinStock ? "disabled" : ""} onclick="manejarAccionTarjetaPrincipal('${escHtml(p.id)}')"`;
       return `<article class="card"><div class="card-img" ${clk}>${media}</div><div class="card-body" ${clk}><div class="card-title">${escHtml(nom)}</div><div class="card-sub">${escHtml(sub)}</div><div class="price-main">USD ${Number(p.precio_usd || 0).toFixed(2)}</div><div class="stock-label">Available: ${escHtml(formatearStockTexto(p))}</div></div><div class="card-footer"><button class="btn-add-dark" ${btnAttr}>${sinStock ? "Out of stock" : (reqOpt ? "Select option" : "Add to cart")}</button></div></article>`;
@@ -1355,7 +1356,7 @@
     async function aplicarCambioMetodosPago(fn, msg) { fn(state.metodosPago); renderMetodosPagoAdmin(); renderSelectorMetodosPagoCheckout(); await guardarMetodosPagoEnSheet(true, msg); }
     async function agregarMetodoPago() { const i = $("nuevoMetodoPagoInput"), v = (i?.value || "").trim(); if (!v) return; i.value = ""; await aplicarCambioMetodosPago(a => { if (!a.some(m => m.toLowerCase() === v.toLowerCase())) a.push(v); }, "Métodos de pago actualizados."); }
     async function editarMetodoPago(idx) { const act = state.metodosPago[idx]; if (act === undefined) return; const n = prompt("Editar método de pago:", act); if (n && n.trim()) await aplicarCambioMetodosPago(a => { a[idx] = n.trim(); }, "Métodos de pago actualizados."); }
-    async function eliminarMetodoPago(idx) { if (state.metodosPago.length <= 1) return mostrarMsg($("msgAdminPagos"), "Debe quedar al menos un método de pago activo (ej. Zelle).", false); await aplicarCambioMetodosPago(a => a.splice(idx, 1), "Métodos de pago actualizados."); }
+    async function eliminarMetodoPago(idx) { if (state.metodosPago.length <= 1) return mostrarMsg($("msgAdminPagos"), "Debe quedar al menos un método de pago activo (ej. Zelle).", false); await aplicarCambioMetodosPago(a => { a.splice(idx, 1); }, "Métodos de pago actualizados."); }
     async function guardarMetodosPagoEnSheet(sil, msg) {
       try { const res = await postApi({ action: "updateConfig", patch: { metodos_pago: state.metodosPago.join("|") } }); if (res?.ok === false) throw new Error(res.error); mostrarMsg($("msgAdminPagos"), msg || (sil ? "Métodos de pago actualizados." : "Métodos de pago guardados."), true); }
       catch (err) { mostrarMsg($("msgAdminPagos"), err.message || "Error al guardar los métodos de pago.", false); }
